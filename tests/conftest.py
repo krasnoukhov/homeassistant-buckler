@@ -10,12 +10,6 @@ from . import USER, log, relay
 API = "custom_components.buckler.api.BucklerApi"
 
 
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations):
-    """Load the integration from custom_components."""
-    yield
-
-
 @pytest.fixture
 def mock_api():
     """Stub the cloud: one relay with one old log entry."""

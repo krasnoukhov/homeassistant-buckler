@@ -23,7 +23,7 @@ Nothing here is documented by Buckler. It was read from the web app's bundle (`h
 - `custom_components/buckler/api.py`: REST and Socket.IO client, token refresh.
 - `coordinator.py`: one poll every 30 s per account (relay, then its log, for each relay); works out new log entries; `async_save` merges a change into the section and sends it.
 - `event.py`, `number.py`, `switch.py`, `select.py`, `binary_sensor.py`: entities. Settings entities exist only for fields the relay has.
-- `tests/`: pytest with `pytest-homeassistant-custom-component`; the cloud is stubbed in `conftest.py` (entities) or with `aioclient_mock` and a fake websocket (`test_api.py`).
+- `tests/`: pytest with `pytest-homeassistant`; the cloud is stubbed in `conftest.py` (entities) or with `aioclient_mock` and a fake websocket (`test_api.py`).
 
 ## Commands
 
