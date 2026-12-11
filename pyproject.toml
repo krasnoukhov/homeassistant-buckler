@@ -9,7 +9,7 @@ dev = [
   { include-group = "lint" },
   "pytest-homeassistant==2026.12.2",
 ]
-lint = ["ruff==0.17.5"]
+lint = ["ruff==0.17.6"]
 
 [tool.uv]
 package = false
