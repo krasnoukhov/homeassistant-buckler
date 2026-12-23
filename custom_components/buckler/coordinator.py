@@ -74,7 +74,13 @@ class BucklerCoordinator(DataUpdateCoordinator[dict[str, RelayData]]):
         # The first poll only remembers what's there, so a restart doesn't replay it
         if seen is None:
             return []
-        return [entry for entry in reversed(logs) if entry.get("_id") not in seen]
+        # Newest first, so what's below the last entry seen is old: with equal
+        # timestamps the cloud can return either one at the end of the page
+        end = max(
+            (i for i, entry in enumerate(logs) if entry.get("_id") in seen),
+            default=len(logs),
+        )
+        return [entry for entry in reversed(logs[:end]) if entry.get("_id") not in seen]
 
     async def async_save(
         self, serial: str, section: str, changes: dict[str, Any]

@@ -76,6 +76,37 @@ async def test_new_log_entries_fire_events(hass: HomeAssistant, mock_api) -> Non
     assert len(fired) == 2
 
 
+async def test_old_entries_at_the_page_end_dont_fire(
+    hass: HomeAssistant, mock_api
+) -> None:
+    """The cloud returned one of two entries with the same time, then the other."""
+    newer = log("n", 201, "2026-12-16T15:02:11.000Z")
+    overvoltage = log("v", 121, "2026-12-12T16:31:28.000Z")
+    relay_off = log("r", 100, "2026-12-12T16:31:28.000Z")
+    mock_api.logs = [newer, relay_off]
+    await _setup(hass)
+
+    for last in (overvoltage, relay_off):
+        mock_api.logs = [newer, last]
+        await _poll(hass)
+        assert hass.states.get(EVENT).state == "unknown"
+
+    # A new one still fires, with another old one below it
+    mock_api.logs = [log("b", 200, "2026-12-24T08:00:00.000Z"), newer, overvoltage]
+    await _poll(hass)
+    assert hass.states.get(EVENT).attributes["event_type"] == "power_lost"
+
+
+async def test_a_whole_page_of_new_entries_fires(hass: HomeAssistant, mock_api) -> None:
+    await _setup(hass)
+    mock_api.logs = [
+        log("b", 110, "2026-12-24T08:00:10.000Z"),
+        log("a", 100, "2026-12-24T08:00:00.000Z"),
+    ]
+    await _poll(hass)
+    assert hass.states.get(EVENT).attributes["event_type"] == "relay_on"
+
+
 async def test_unknown_code_is_other(hass: HomeAssistant, mock_api) -> None:
     await _setup(hass)
     mock_api.logs = [log("x", 9999, "2026-11-12T15:00:00.000Z"), *mock_api.logs]
