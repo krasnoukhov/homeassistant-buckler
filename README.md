@@ -51,8 +51,6 @@ actions:
 
 ## Installation
 
-### Via HACS
-
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=krasnoukhov&repository=homeassistant-buckler&category=Integration)
 
 * Click the button above, or add `https://github.com/krasnoukhov/homeassistant-buckler` to HACS as a custom repository (category: Integration)
@@ -60,11 +58,6 @@ actions:
 * Follow the steps
 * Restart Home Assistant
 * Add the integration: Settings → Devices & services → Add integration → **Buckler**
-
-### Manual Installation (not recommended)
-
-* Copy the entire `custom_components/buckler/` directory to your server's `<config>/custom_components` directory
-* Restart Home Assistant
 
 ## Entities
 
